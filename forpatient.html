@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes"
+    />
+    <title>Опитувальник пацієнта · СНзбФВ</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #eef2f5;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .card {
+        background: #ffffff;
+        max-width: 700px;
+        width: 100%;
+        border-radius: 32px;
+        box-shadow: 0 20px 40px rgba(0, 30, 60, 0.15);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #0f3b5e, #1b5a7a);
+        color: white;
+        padding: 24px 28px;
+      }
+      .header h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.8rem;
+        letter-spacing: -0.5px;
+      }
+      .header p {
+        margin: 8px 0 0;
+        opacity: 0.9;
+        font-size: 1.1rem;
+      }
+      .content {
+        padding: 28px;
+      }
+      .section {
+        margin-bottom: 32px;
+        border-bottom: 2px dashed #b0c9dd;
+        padding-bottom: 16px;
+      }
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #0b3b5a;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-title span {
+        background: #1b5a7a;
+        color: white;
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 1.2rem;
+      }
+      .field-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-bottom: 20px;
+      }
+      .field-group {
+        flex: 1 1 200px;
+      }
+      .field-group label {
+        display: block;
+        font-weight: 600;
+        color: #0f3b5e;
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+      .field-group input,
+      .field-group select {
+        background: white;
+        border: 2px solid #d4e0ea;
+        border-radius: 40px;
+        padding: 12px 18px;
+        font-size: 1rem;
+        width: 100%;
+        outline: none;
+      }
+      .field-group input:focus {
+        border-color: #1b5a7a;
+      }
+      .radio-group {
+        display: flex;
+        gap: 30px;
+        background: white;
+        border: 2px solid #d4e0ea;
+        border-radius: 40px;
+        padding: 8px 20px;
+      }
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        color: #0b3b5a;
+        margin-bottom: 0;
+      }
+      .radio-group input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #1b5a7a;
+        margin: 0;
+      }
+      .question-item {
+        background: #f9fbfd;
+        border-radius: 24px;
+        padding: 18px 22px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      }
+      .question-text {
+        font-weight: 600;
+        color: #0b3b5a;
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+      }
+      .question-options {
+        display: flex;
+        gap: 30px;
+      }
+      .question-options label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 1.05rem;
+      }
+      .question-options input[type="radio"] {
+        width: 20px;
+        height: 20px;
+        accent-color: #1b5a7a;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 32px 0 20px;
+        justify-content: center;
+      }
+      .btn {
+        border: none;
+        background: white;
+        padding: 16px 28px;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        box-shadow: 0 6px 14px rgba(0, 40, 80, 0.15);
+        cursor: pointer;
+        flex: 1 1 auto;
+        min-width: 200px;
+        border: 1px solid rgba(27, 90, 122, 0.2);
+      }
+      .btn-primary {
+        background: #1b5a7a;
+        color: white;
+        border: none;
+      }
+      .btn-primary:hover {
+        background: #0f4763;
+      }
+      .btn-secondary {
+        background: #f2f6fa;
+        color: #1b5a7a;
+      }
+      .btn-secondary:hover {
+        background: #e2ecf5;
+      }
+      .footnote {
+        font-size: 0.9rem;
+        color: #5f7d9c;
+        text-align: center;
+        margin-top: 24px;
+      }
+      .error-message {
+        color: #d32f2f;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 1.5rem;
+        }
+        .content {
+          padding: 18px;
+        }
+        .question-item {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <h1>❤️ Опитувальник пацієнта</h1>
+        <p>Скринінг серцевої недостатності (СНзбФВ)</p>
+      </div>
+      <div class="content">
+        <form id="patientForm">
+          <!-- Крок 1: основні дані -->
+          <div class="section">
+            <div class="section-title"><span>1</span> Про Вас</div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Вік (років) *</label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  min="18"
+                  max="120"
+                  step="1"
+                  required
+                />
+                <div id="ageError" class="error-message"></div>
+              </div>
+              <div class="field-group">
+                <label>Стать *</label>
+                <div class="radio-group">
+                  <label
+                    ><input type="radio" name="sex" value="male" checked />
+                    Чоловіча</label
+                  >
+                  <label
+                    ><input type="radio" name="sex" value="female" />
+                    Жіноча</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Крок 2: Клінічні показники (прості запитання) -->
+          <div class="section">
+            <div class="section-title"><span>2</span> Стан здоров'я</div>
+
+            <div class="question-item">
+              <div class="question-text">
+                1. Чи маєте Ви надмірну вагу? (ІМТ > 30 кг/м²)
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="bmi" value="1" checked />
+                  Так</label
+                >
+                <label><input type="radio" name="bmi" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                2. Чи приймаєте Ви два або більше препаратів для зниження
+                артеріального тиску?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="ah" value="1" checked /> Так</label
+                >
+                <label><input type="radio" name="ah" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                3. Чи діагностували Вам фібриляцію передсердь (порушення ритму
+                серця)?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="af" value="1" checked /> Так</label
+                >
+                <label><input type="radio" name="af" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                4. Чи відомо Вам, що у Вас підвищений тиск у легеневій артерії
+                (за даними ЕхоКГ)?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="ph" value="1" checked /> Так</label
+                >
+                <label><input type="radio" name="ph" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                5. Чи є у Вас ознаки підвищеного тиску наповнення лівого
+                шлуночка (Е/е' >9 за даними ЕхоКГ)?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="e" value="1" checked /> Так</label
+                >
+                <label><input type="radio" name="e" value="0" /> Ні</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Крок 3: Додаткові критерії -->
+          <div class="section">
+            <div class="section-title"><span>3</span> Додаткові обстеження</div>
+
+            <div class="question-item">
+              <div class="question-text">
+                6. Чи маєте Ви збільшену масу серця (лівого шлуночка) за даними
+                ЕхоКГ?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="lvm" value="1" checked />
+                  Так</label
+                >
+                <label><input type="radio" name="lvm" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                7. Чи маєте Ви збільшений об'єм лівого передсердя за даними
+                ЕхоКГ?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="lav" value="1" checked />
+                  Так</label
+                >
+                <label><input type="radio" name="lav" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                8. Чи маєте Ви підвищений рівень NT‑proBNP у крові?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="ntprobnp" value="1" checked />
+                  Так</label
+                >
+                <label
+                  ><input type="radio" name="ntprobnp" value="0" /> Ні</label
+                >
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                9. Чи маєте Ви підвищений рівень BNP у крові?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="bnp" value="1" checked />
+                  Так</label
+                >
+                <label><input type="radio" name="bnp" value="0" /> Ні</label>
+              </div>
+            </div>
+
+            <div class="question-item">
+              <div class="question-text">
+                10. Чи є у Вас значна трикуспідальна регургітація за даними
+                ЕхоКГ?
+              </div>
+              <div class="question-options">
+                <label
+                  ><input type="radio" name="tr" value="1" checked /> Так</label
+                >
+                <label><input type="radio" name="tr" value="0" /> Ні</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="submitBtn">
+              📤 Надіслати лікарю
+            </button>
+            <button type="reset" class="btn btn-secondary" id="resetBtn">
+              🔄 Очистити
+            </button>
+          </div>
+          <div class="footnote">
+            * після надсилання Ви будете перенаправлені до програми лікаря, де
+            автоматично буде виконано розрахунок
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("submitBtn")
+        .addEventListener("click", function () {
+          // Валідація віку
+          const ageInput = document.getElementById("age");
+          const ageError = document.getElementById("ageError");
+          const ageStr = ageInput.value.trim();
+          if (ageStr === "") {
+            ageError.textContent = "Обов'язкове поле";
+            ageError.style.display = "block";
+            ageInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          const age = Number(ageStr);
+          if (isNaN(age) || !Number.isInteger(age) || age < 18 || age > 120) {
+            ageError.textContent = "Вік має бути цілим числом від 18 до 120";
+            ageError.style.display = "block";
+            ageInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          ageError.style.display = "none";
+
+          // Збираємо всі значення
+          const form = document.getElementById("patientForm");
+          const formData = new FormData(form);
+
+          // Побудова URL параметрів
+          const params = new URLSearchParams();
+          for (let [key, value] of formData.entries()) {
+            params.append(key, value);
+          }
+
+          // Перенаправлення на основну програму (припустимо, що вона називається doctor_tool.html)
+          window.location.href = "doctor_tool.html?" + params.toString();
+        });
+
+      document
+        .getElementById("resetBtn")
+        .addEventListener("click", function () {
+          document.getElementById("patientForm").reset();
+          document.getElementById("ageError").style.display = "none";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes"
+    />
+    <title>СНзбФВ: безпечний скринінг</title>
+    <style>
+      /* Всі стилі такі ж, як у попередній версії */
+      * {
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #eef2f5;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .card {
+        background: #ffffff;
+        max-width: 960px;
+        width: 100%;
+        border-radius: 28px;
+        box-shadow: 0 20px 40px rgba(0, 30, 60, 0.15);
+        overflow: hidden;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .header {
+        background: linear-gradient(135deg, #0f3b5e, #1b5a7a);
+        color: white;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .header-text {
+        flex: 1;
+      }
+      .header h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.9rem;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+      }
+      .header p {
+        margin: 8px 0 0;
+        opacity: 0.85;
+        font-size: 1.1rem;
+      }
+      .menu-dots {
+        position: relative;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.2);
+        width: 42px;
+        height: 42px;
+        border-radius: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        font-weight: 600;
+        transition: background 0.2s;
+        user-select: none;
+        margin-left: 16px;
+        flex-shrink: 0;
+      }
+      .menu-dots:hover {
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 30, 60, 0.3);
+        padding: 12px 0;
+        min-width: 180px;
+        z-index: 200;
+        display: none;
+        color: #0f3b5e;
+      }
+      .dropdown-menu.show {
+        display: block;
+      }
+      .dropdown-item {
+        padding: 14px 22px;
+        font-weight: 500;
+        transition: background 0.15s;
+        cursor: pointer;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dropdown-item:hover {
+        background: #e9f0f9;
+      }
+      .content {
+        padding: 24px 28px;
+      }
+      .step {
+        margin-bottom: 36px;
+      }
+      .step-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #0b3b5a;
+        border-bottom: 3px solid #cbdae9;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+      }
+      .step-title span {
+        background: #1b5a7a;
+        color: white;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 60px;
+        font-size: 1.4rem;
+      }
+      .demographic-fields {
+        background: #f9fbfd;
+        border-radius: 24px;
+        padding: 24px;
+        margin: 16px 0;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: flex-end;
+      }
+      .field-group {
+        min-width: 160px;
+      }
+      .field-group label {
+        display: block;
+        font-weight: 600;
+        color: #0f3b5e;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .field-group input,
+      .field-group select {
+        background: white;
+        border: 2px solid #d4e0ea;
+        border-radius: 40px;
+        padding: 12px 18px;
+        font-size: 1rem;
+        width: 100%;
+        outline: none;
+        transition: 0.2s;
+      }
+      .field-group input:focus,
+      .field-group select:focus {
+        border-color: #1b5a7a;
+      }
+      .radio-group {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+        background: white;
+        border: 2px solid #d4e0ea;
+        border-radius: 40px;
+        padding: 8px 18px;
+      }
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: normal;
+        margin-bottom: 0;
+        color: #0b3b5a;
+      }
+      .radio-group input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #1b5a7a;
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #f9fbfd;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+        margin: 16px 0;
+      }
+      th {
+        background-color: #deeaf5;
+        color: #0f3b5e;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        padding: 14px 8px;
+      }
+      td {
+        padding: 12px 8px;
+        border-bottom: 1px solid #d4e0ea;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        border-radius: 6px;
+        border: 2px solid #1b5a7a;
+        accent-color: #1b5a7a;
+      }
+      .badge-score {
+        background: #e9f0f9;
+        padding: 10px 18px;
+        border-radius: 60px;
+        font-weight: 600;
+        display: inline-block;
+        margin: 8px 0;
+        color: #0f3b5e;
+        font-size: 1.1rem;
+        border: 1px solid #b6d0e4;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 32px 0 24px;
+        justify-content: center;
+      }
+      .btn {
+        border: none;
+        background: white;
+        padding: 16px 28px;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        box-shadow: 0 6px 14px rgba(0, 40, 80, 0.15);
+        transition: 0.2s;
+        cursor: pointer;
+        flex: 1 1 auto;
+        min-width: 200px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid rgba(27, 90, 122, 0.2);
+      }
+      .btn-primary {
+        background: #1b5a7a;
+        color: white;
+        border: none;
+      }
+      .btn-primary:hover {
+        background: #0f4763;
+        transform: translateY(-3px);
+      }
+      .btn-secondary {
+        background: #f2f6fa;
+        color: #1b5a7a;
+      }
+      .btn-secondary:hover {
+        background: #e2ecf5;
+      }
+      .result-box {
+        background: #e2f0e6;
+        border-left: 8px solid #2e8b57;
+        padding: 22px 26px;
+        border-radius: 24px;
+        margin: 20px 0 0;
+        font-size: 1.15rem;
+        color: #1c4b3d;
+        font-weight: 500;
+        display: none;
+      }
+      .result-box.high {
+        background: #fff3da;
+        border-left-color: #e6a017;
+        color: #6b4a0c;
+      }
+      .result-box.show {
+        display: block;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px dashed #b0c9dd;
+        color: #1b5a7a;
+        font-weight: 600;
+        flex-wrap: wrap;
+      }
+      .contact {
+        background: #f0f7fe;
+        border-radius: 60px;
+        padding: 14px 24px;
+        text-align: center;
+        color: #1b5a7a;
+        font-size: 1rem;
+        margin-top: 24px;
+      }
+      .contact a {
+        color: #0f3b5e;
+        text-decoration: none;
+        font-weight: 700;
+        border-bottom: 1px dotted;
+      }
+      .footnote {
+        font-size: 0.85rem;
+        color: #7a8f9f;
+        text-align: center;
+        margin-top: 20px;
+      }
+      .error-message {
+        color: #d32f2f;
+        font-size: 0.85rem;
+        margin-top: 6px;
+        font-weight: 500;
+        display: none;
+      }
+
+      /* модальні вікна */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 16px;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+      .modal-card {
+        background: white;
+        max-width: 800px;
+        width: 100%;
+        max-height: 85vh;
+        border-radius: 36px;
+        box-shadow: 0 35px 70px rgba(0, 20, 40, 0.4);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-header {
+        padding: 22px 28px;
+        background: #f2f8ff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #cbdae9;
+      }
+      .modal-header h2 {
+        margin: 0;
+        color: #0f3b5e;
+        font-weight: 600;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 32px;
+        cursor: pointer;
+        color: #1b5a7a;
+        padding: 0 8px;
+      }
+      .modal-body {
+        padding: 24px 28px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .history-item {
+        background: #f9fbfd;
+        border-radius: 20px;
+        padding: 16px 22px;
+        margin-bottom: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        border-left: 6px solid #1b5a7a;
+      }
+      .history-item.low {
+        border-left-color: #a0b8cc;
+      }
+      .history-item.medium {
+        border-left-color: #f4b740;
+      }
+      .history-item.high {
+        border-left-color: #2e8b57;
+      }
+      .history-info {
+        flex: 2 1 300px;
+      }
+      .history-info strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+      .history-info small {
+        color: #4a6679;
+      }
+      .history-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .delete-btn {
+        background: none;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        padding: 8px 10px;
+        border-radius: 40px;
+        transition: 0.1s;
+      }
+      .delete-btn:hover {
+        background: #ffe2e2;
+      }
+      .clear-all {
+        margin-top: 24px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .stats-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #f2f8ff;
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 30px;
+      }
+      .stats-table th {
+        background: #1b5a7a;
+        color: white;
+        font-weight: 600;
+        padding: 12px;
+        text-align: center;
+      }
+      .stats-table td {
+        padding: 10px 12px;
+        text-align: center;
+        background: white;
+        border-bottom: 1px solid #cbdae9;
+      }
+
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 1.5rem;
+        }
+        .step-title {
+          font-size: 1.3rem;
+        }
+        th,
+        td {
+          font-size: 0.85rem;
+          padding: 8px 4px;
+        }
+        .btn {
+          padding: 14px 16px;
+          font-size: 1rem;
+          min-width: 150px;
+        }
+        .content {
+          padding: 18px;
+        }
+        .demographic-fields {
+          flex-direction: column;
+          gap: 15px;
+          align-items: stretch;
+        }
+        .radio-group {
+          justify-content: space-around;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="header-text">
+          <h1>❤️ СНзбФВ · скринінг</h1>
+          <p>для пацієнтів із цукровим діабетом 2 типу (ФВ ≥50%)</p>
+        </div>
+        <div class="menu-dots" id="menuDots">⋮</div>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <div class="dropdown-item" id="showHistory">📋 Історія</div>
+          <div class="dropdown-item" id="showStats">📊 Статистика</div>
+        </div>
+      </div>
+      <div class="content">
+        <!-- КРОК 1: Демографічні дані -->
+        <div class="step" id="step1">
+          <div class="step-title"><span>1</span> Пацієнт</div>
+          <div class="demographic-fields">
+            <div class="field-group">
+              <label>Вік (років)</label>
+              <input
+                type="number"
+                id="ageInput"
+                min="18"
+                max="120"
+                step="1"
+                value="60"
+              />
+              <div id="ageError" class="error-message"></div>
+            </div>
+            <div class="field-group">
+              <label>Стать</label>
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="sex" value="male" checked />
+                  Чоловіча</label
+                >
+                <label
+                  ><input type="radio" name="sex" value="female" />
+                  Жіноча</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- КРОК 2 (клінічні критерії) -->
+        <div class="step">
+          <div class="step-title"><span>2</span> Клінічна оцінка (бали)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Показник</th>
+                <th>Критерій</th>
+                <th>Бал</th>
+                <th>Так</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ІМТ</td>
+                <td>>30 кг/м²</td>
+                <td>2</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="bmi" class="step2" value="2" />
+                </td>
+              </tr>
+              <tr>
+                <td>АГ</td>
+                <td>≥2 антигіпертензивні</td>
+                <td>1</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="ah" class="step2" value="1" />
+                </td>
+              </tr>
+              <tr>
+                <td>Фібриляція передсердь</td>
+                <td>будь-яка форма</td>
+                <td>3</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="af" class="step2" value="3" />
+                </td>
+              </tr>
+              <tr>
+                <td>Легенева гіпертензія</td>
+                <td>сист. тиск ЛА >35 мм рт.ст.</td>
+                <td>1</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="ph" class="step2" value="1" />
+                </td>
+              </tr>
+              <tr>
+                <td>Вік</td>
+                <td>>60 років</td>
+                <td>1</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="ageCrit" class="step2" value="1" />
+                </td>
+              </tr>
+              <tr>
+                <td>Тиск наповнення ЛШ</td>
+                <td>Е/е' >9</td>
+                <td>1</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="e" class="step2" value="1" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="badge-score" id="step2Display">
+            Сума балів: <span id="step2Score">0</span> ·
+            <span id="step2Text">оберіть критерії</span>
+          </div>
+        </div>
+
+        <!-- КРОК 3 (додаткові критерії) -->
+        <div class="step">
+          <div class="step-title">
+            <span>3</span> Додаткові критерії (потрібно ≥2)
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Показник</th>
+                <th>Поріг</th>
+                <th>Так</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Індекс маси ЛШ</td>
+                <td>≥95 (жін)/≥115 (чол) г/м²</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="lvm" class="step3" />
+                </td>
+              </tr>
+              <tr>
+                <td>Індекс об'єму ЛП</td>
+                <td>>34 мл/м² (синус. ритм)</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="lav" class="step3" />
+                </td>
+              </tr>
+              <tr>
+                <td>NT‑proBNP</td>
+                <td>>125 (sin) або >365 (ФП) пг/мл</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="ntprobnp" class="step3" />
+                </td>
+              </tr>
+              <tr>
+                <td>BNP</td>
+                <td>>35 (sin) або >105 (ФП) пг/мл</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="bnp" class="step3" />
+                </td>
+              </tr>
+              <tr>
+                <td>Трикуспідальна регургітація</td>
+                <td>>2,8 м/с (спокій)</td>
+                <td class="checkbox-row">
+                  <input type="checkbox" id="tr" class="step3" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="badge-score" id="step3Display">
+            Кількість позитивних: <span id="step3Count">0</span>
+          </div>
+        </div>
+
+        <!-- КНОПКИ -->
+        <div class="btn-group">
+          <button class="btn btn-primary" id="calcBtn">
+            📋 Оцінити ймовірність
+          </button>
+          <button class="btn btn-secondary" id="resetBtn">🔄 Скинути</button>
+        </div>
+
+        <!-- РЕЗУЛЬТАТ -->
+        <div id="resultBox" class="result-box"></div>
+
+        <!-- Інформаційний блок безпеки -->
+        <div class="brand">
+          <span style="font-size: 1.2rem">🔒 повна конфіденційність</span>
+          <span>Кафедра внутрішньої медицини №1 (дапагліфлозин)</span>
+        </div>
+        <div class="contact">
+          📞 +380 97 341-37-64 ·
+          <a href="https://www.forksiga.com" target="_blank"
+            >www.forksiga.com</a
+          >
+        </div>
+        <div class="footnote">
+          ⚕️ Дані не передаються — уся інформація залишається на вашому
+          пристрої. Працює на ПК, планшетах, телефонах.
+        </div>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ІСТОРІЇ -->
+    <div class="modal-overlay" id="historyModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📋 Історія результатів</h2>
+          <button class="modal-close" id="closeHistory">&times;</button>
+        </div>
+        <div class="modal-body" id="historyList"></div>
+        <div
+          style="padding: 0 28px 24px; display: flex; justify-content: flex-end"
+        >
+          <button class="btn btn-secondary" id="clearHistoryBtn">
+            Очистити все
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО СТАТИСТИКИ -->
+    <div class="modal-overlay" id="statsModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📊 Статистика</h2>
+          <button class="modal-close" id="closeStats">&times;</button>
+        </div>
+        <div class="modal-body" id="statsContent"></div>
+        <div
+          style="padding: 0 28px 24px; display: flex; justify-content: flex-end"
+        >
+          <button class="btn btn-secondary" id="clearStatsBtn">
+            Очистити статистику
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ---------- Елементи ----------
+        const step2Checks = document.querySelectorAll(".step2"); // клінічні критерії (крок2)
+        const step3Checks = document.querySelectorAll(".step3"); // додаткові критерії (крок3)
+        const ageInput = document.getElementById("ageInput");
+        const ageError = document.getElementById("ageError");
+        const maleRadio = document.querySelector(
+          'input[name="sex"][value="male"]'
+        );
+        const femaleRadio = document.querySelector(
+          'input[name="sex"][value="female"]'
+        );
+        const calcBtn = document.getElementById("calcBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const resultDiv = document.getElementById("resultBox");
+        const step2ScoreSpan = document.getElementById("step2Score");
+        const step2TextSpan = document.getElementById("step2Text");
+        const step3CountSpan = document.getElementById("step3Count");
+
+        // Меню
+        const menuDots = document.getElementById("menuDots");
+        const dropdown = document.getElementById("dropdownMenu");
+        const showHistory = document.getElementById("showHistory");
+        const showStats = document.getElementById("showStats");
+
+        // Модалки
+        const historyModal = document.getElementById("historyModal");
+        const statsModal = document.getElementById("statsModal");
+        const closeHistory = document.getElementById("closeHistory");
+        const closeStats = document.getElementById("closeStats");
+        const historyListDiv = document.getElementById("historyList");
+        const statsContentDiv = document.getElementById("statsContent");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+        const clearStatsBtn = document.getElementById("clearStatsBtn");
+
+        // ---------- Робота з localStorage ----------
+        const STORAGE_KEY = "sn_history";
+
+        function loadHistory() {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveHistory(history) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+        }
+
+        // Додати новий запис
+        function addHistoryEntry(age, sex, resultMessage, resultClass) {
+          const history = loadHistory();
+          const entry = {
+            timestamp: new Date().toISOString(),
+            age: age,
+            sex: sex,
+            resultMessage: resultMessage,
+            resultClass: resultClass,
+          };
+          history.push(entry);
+          saveHistory(history);
+        }
+
+        // Видалити запис за індексом (з підтвердженням)
+        function deleteHistoryEntry(index) {
+          if (!confirm("Ви впевнені, що хочете видалити цей запис?")) return;
+          const history = loadHistory();
+          history.splice(index, 1);
+          saveHistory(history);
+          renderHistory();
+        }
+
+        // Очистити всю історію
+        function clearAllHistory() {
+          if (confirm("Ви впевнені, що хочете очистити всю історію?")) {
+            saveHistory([]);
+            renderHistory();
+          }
+        }
+
+        // Очистити статистику
+        function clearAllStats() {
+          if (confirm("Ви впевнені, що хочете очистити всю статистику?")) {
+            saveHistory([]);
+            renderStats();
+            if (statsModal.classList.contains("show")) renderStats();
+          }
+        }
+
+        // ---------- Відображення історії ----------
+        function renderHistory() {
+          const history = loadHistory();
+          if (history.length === 0) {
+            historyListDiv.innerHTML =
+              '<p style="text-align:center;color:#7a8f9f;">Записів поки немає</p>';
+            return;
+          }
+          let html = "";
+          history
+            .slice()
+            .reverse()
+            .forEach((entry, idx) => {
+              const date = new Date(entry.timestamp).toLocaleString("uk-UA");
+              let resultClass = "medium";
+              if (entry.resultClass === "high") resultClass = "high";
+              else if (entry.resultClass === "low") resultClass = "low";
+              html += `
+              <div class="history-item ${resultClass}">
+                <div class="history-info">
+                  <strong>${entry.resultMessage.replace(
+                    /<[^>]*>/g,
+                    ""
+                  )}</strong>
+                  <small>${date} · Вік: ${entry.age}, стать: ${
+                entry.sex === "male" ? "Ч" : "Ж"
+              }</small>
+                </div>
+                <div class="history-actions">
+                  <button class="delete-btn" data-index="${
+                    history.length - 1 - idx
+                  }">🗑️</button>
+                </div>
+              </div>
+            `;
+            });
+          historyListDiv.innerHTML = html;
+
+          document.querySelectorAll(".delete-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const index = btn.getAttribute("data-index");
+              deleteHistoryEntry(parseInt(index));
+            });
+          });
+        }
+
+        // ---------- Статистика з відсотками ----------
+        function renderStats() {
+          const history = loadHistory();
+          if (history.length === 0) {
+            statsContentDiv.innerHTML =
+              '<p style="text-align:center;color:#7a8f9f;">Даних для статистики немає</p>';
+            return;
+          }
+
+          function getCategoryFromMessage(msg) {
+            if (msg.includes("Висока ймовірність")) return "high";
+            if (msg.includes("підтверджується")) return "confirmed";
+            return "low";
+          }
+
+          const bySex = {
+            male: { high: 0, confirmed: 0, low: 0 },
+            female: { high: 0, confirmed: 0, low: 0 },
+          };
+          const ageGroups = {
+            "<45": { high: 0, confirmed: 0, low: 0 },
+            "45-60": { high: 0, confirmed: 0, low: 0 },
+            "60-75": { high: 0, confirmed: 0, low: 0 },
+            "75-90": { high: 0, confirmed: 0, low: 0 },
+            "90+": { high: 0, confirmed: 0, low: 0 },
+          };
+
+          history.forEach((entry) => {
+            const age = parseInt(entry.age, 10) || 0;
+            const sex = entry.sex === "male" ? "male" : "female";
+            const cat = getCategoryFromMessage(entry.resultMessage);
+
+            if (bySex[sex]) bySex[sex][cat]++;
+
+            let group = "";
+            if (age < 45) group = "<45";
+            else if (age < 60) group = "45-60";
+            else if (age < 75) group = "60-75";
+            else if (age < 90) group = "75-90";
+            else group = "90+";
+            ageGroups[group][cat]++;
+          });
+
+          function fmtPerc(part, total) {
+            if (total === 0) return "—";
+            return ((part / total) * 100).toFixed(1) + "%";
+          }
+
+          let html = '<h3 style="margin-bottom:10px;">За статтю</h3>';
+          html +=
+            '<table class="stats-table"><tr>' +
+            "<th>Стать</th>" +
+            "<th>Висока</th><th>%</th>" +
+            "<th>Підтверджено</th><th>%</th>" +
+            "<th>Низька</th><th>%</th>" +
+            "<th>Всього</th></tr>";
+          const sexes = [
+            { label: "Чоловіки", data: bySex.male },
+            { label: "Жінки", data: bySex.female },
+          ];
+          sexes.forEach((s) => {
+            const total = s.data.high + s.data.confirmed + s.data.low;
+            html +=
+              `<tr>` +
+              `<td>${s.label}</td>` +
+              `<td>${s.data.high}</td><td>${fmtPerc(s.data.high, total)}</td>` +
+              `<td>${s.data.confirmed}</td><td>${fmtPerc(
+                s.data.confirmed,
+                total
+              )}</td>` +
+              `<td>${s.data.low}</td><td>${fmtPerc(s.data.low, total)}</td>` +
+              `<td>${total}</td>` +
+              `</tr>`;
+          });
+          html += "</table>";
+
+          html += '<h3 style="margin:30px 0 10px;">За віковими групами</h3>';
+          html +=
+            '<table class="stats-table"><tr>' +
+            "<th>Вік</th>" +
+            "<th>Висока</th><th>%</th>" +
+            "<th>Підтверджено</th><th>%</th>" +
+            "<th>Низька</th><th>%</th>" +
+            "<th>Всього</th></tr>";
+          const groups = ["<45", "45-60", "60-75", "75-90", "90+"];
+          groups.forEach((g) => {
+            const d = ageGroups[g];
+            const total = d.high + d.confirmed + d.low;
+            html +=
+              `<tr>` +
+              `<td>${g}</td>` +
+              `<td>${d.high}</td><td>${fmtPerc(d.high, total)}</td>` +
+              `<td>${d.confirmed}</td><td>${fmtPerc(d.confirmed, total)}</td>` +
+              `<td>${d.low}</td><td>${fmtPerc(d.low, total)}</td>` +
+              `<td>${total}</td>` +
+              `</tr>`;
+          });
+          html += "</table>";
+
+          statsContentDiv.innerHTML = html;
+        }
+
+        // ---------- Оновлення відображення балів ----------
+        function updateStep2() {
+          let sum = 0;
+          step2Checks.forEach((cb) => {
+            if (cb.checked) sum += parseInt(cb.value, 10);
+          });
+          step2ScoreSpan.innerText = sum;
+
+          let interpretation = "";
+          if (sum <= 2) interpretation = "ймовірність <40%";
+          else if (sum <= 4) interpretation = "ймовірність 50–70%";
+          else if (sum <= 6) interpretation = "ймовірність 80–90%";
+          else interpretation = "ймовірність ≥95%";
+          step2TextSpan.innerText = interpretation;
+        }
+
+        function updateStep3() {
+          let cnt = 0;
+          step3Checks.forEach((cb) => {
+            if (cb.checked) cnt++;
+          });
+          step3CountSpan.innerText = cnt;
+        }
+
+        // ---------- Валідація віку ----------
+        function validateAge() {
+          const ageStr = ageInput.value.trim();
+          if (ageStr === "") {
+            ageError.textContent = "Обов'язкове поле";
+            ageError.style.display = "block";
+            return false;
+          }
+          const age = Number(ageStr);
+          if (isNaN(age) || !Number.isInteger(age) || age < 18 || age > 120) {
+            ageError.textContent = "Вік має бути цілим числом від 18 до 120";
+            ageError.style.display = "block";
+            return false;
+          }
+          ageError.style.display = "none";
+          return true;
+        }
+
+        // ---------- Розрахунок ----------
+        function calculate() {
+          if (!validateAge()) {
+            document
+              .getElementById("step1")
+              .scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+
+          let sum1 = 0;
+          step2Checks.forEach((cb) => {
+            if (cb.checked) sum1 += parseInt(cb.value, 10);
+          });
+
+          let cnt2 = 0;
+          step3Checks.forEach((cb) => {
+            if (cb.checked) cnt2++;
+          });
+
+          let age = parseInt(ageInput.value, 10);
+          const sex = maleRadio.checked ? "male" : "female";
+
+          let message = "";
+          let isHigh = false;
+          let resultClass = "low";
+
+          if (sum1 >= 5) {
+            message =
+              "✅ <strong>Висока ймовірність СНзбФВ</strong> (сума балів ≥5). Рекомендується підтвердження діагнозу та призначення терапії (зокрема, інгібіторів SGLT2, як-от дапагліфлозин).";
+            isHigh = true;
+            resultClass = "high";
+          } else {
+            if (cnt2 >= 2) {
+              message =
+                "✅ <strong>Діагноз СНзбФВ підтверджується</strong> (сума балів ≤4, але наявні ≥2 додаткових критеріїв). Розгляньте лікування згідно з протоколами.";
+              isHigh = true;
+              resultClass = "high";
+            } else {
+              message =
+                "❌ <strong>Ймовірність СНзбФВ низька</strong> (сума балів ≤4 та менше 2 додаткових критеріїв). Рекомендовано спостереження, контроль глікемії, АТ та маси тіла.";
+              resultClass = "low";
+            }
+          }
+
+          resultDiv.innerHTML = message;
+          resultDiv.className = "result-box show" + (isHigh ? " high" : "");
+
+          addHistoryEntry(age, sex, message, resultClass);
+        }
+
+        // ---------- Скидання ----------
+        function resetAll() {
+          step2Checks.forEach((cb) => (cb.checked = false));
+          step3Checks.forEach((cb) => (cb.checked = false));
+          ageInput.value = 60;
+          maleRadio.checked = true;
+          ageError.style.display = "none";
+          updateStep2();
+          updateStep3();
+          resultDiv.className = "result-box";
+        }
+
+        // ---------- Парсинг URL параметрів ----------
+        function parseURLParams() {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.size === 0) return;
+
+          // Встановлення віку
+          const age = urlParams.get("age");
+          if (age) {
+            ageInput.value = age;
+          }
+
+          // Встановлення статі
+          const sex = urlParams.get("sex");
+          if (sex === "female") {
+            femaleRadio.checked = true;
+          } else {
+            maleRadio.checked = true;
+          }
+
+          // Функція для встановлення чекбокса за id з параметра (очікується '1' або '0')
+          function setCheckbox(id, paramName) {
+            const val = urlParams.get(paramName);
+            if (val === "1") {
+              document.getElementById(id).checked = true;
+            } else if (val === "0") {
+              document.getElementById(id).checked = false;
+            }
+          }
+
+          // Клінічні критерії
+          setCheckbox("bmi", "bmi");
+          setCheckbox("ah", "ah");
+          setCheckbox("af", "af");
+          setCheckbox("ph", "ph");
+          // Вік >60 – обчислюємо автоматично на основі введеного віку
+          const ageNum = parseInt(age, 10);
+          if (!isNaN(ageNum) && ageNum > 60) {
+            document.getElementById("ageCrit").checked = true;
+          } else {
+            document.getElementById("ageCrit").checked = false;
+          }
+          setCheckbox("e", "e");
+
+          // Додаткові критерії
+          setCheckbox("lvm", "lvm");
+          setCheckbox("lav", "lav");
+          setCheckbox("ntprobnp", "ntprobnp");
+          setCheckbox("bnp", "bnp");
+          setCheckbox("tr", "tr");
+
+          // Оновити відображення
+          updateStep2();
+          updateStep3();
+
+          // Автоматичний розрахунок (з невеликою затримкою, щоб встигли оновитися всі елементи)
+          setTimeout(() => {
+            calculate();
+          }, 100);
+        }
+
+        // ---------- Слухачі ----------
+        step2Checks.forEach((cb) => cb.addEventListener("change", updateStep2));
+        step3Checks.forEach((cb) => cb.addEventListener("change", updateStep3));
+        calcBtn.addEventListener("click", calculate);
+        resetBtn.addEventListener("click", resetAll);
+
+        // Меню
+        menuDots.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dropdown.classList.toggle("show");
+        });
+        document.addEventListener("click", (e) => {
+          if (!menuDots.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.classList.remove("show");
+          }
+        });
+
+        // Історія
+        showHistory.addEventListener("click", () => {
+          dropdown.classList.remove("show");
+          renderHistory();
+          historyModal.classList.add("show");
+        });
+        closeHistory.addEventListener("click", () =>
+          historyModal.classList.remove("show")
+        );
+        window.addEventListener("click", (e) => {
+          if (e.target === historyModal) historyModal.classList.remove("show");
+          if (e.target === statsModal) statsModal.classList.remove("show");
+        });
+
+        // Статистика
+        showStats.addEventListener("click", () => {
+          dropdown.classList.remove("show");
+          renderStats();
+          statsModal.classList.add("show");
+        });
+        closeStats.addEventListener("click", () =>
+          statsModal.classList.remove("show")
+        );
+
+        // Очищення історії
+        clearHistoryBtn.addEventListener("click", clearAllHistory);
+        clearStatsBtn.addEventListener("click", clearAllStats);
+
+        // Початкове оновлення
+        updateStep2();
+        updateStep3();
+
+        // Якщо є параметри в URL, обробити їх після завантаження
+        parseURLParams();
+      })();
+    </script>
+  </body>
+</html>
